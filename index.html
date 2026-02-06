@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Proctoring System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Smart Proctoring System</h1>
+</header>
+
+<div class="container">
+    <div class="card">
+        <button onclick="go('student')">Student</button>
+        <button onclick="go('proctor')">Proctor</button>
+        <button onclick="go('admin')">Admin</button>
+    </div>
+</div>
+
+<script>
+function go(role){
+    localStorage.setItem("role", role);
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

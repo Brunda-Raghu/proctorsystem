@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Proctor Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header><h2>Proctor Dashboard</h2></header>
+
+<div class="container">
+
+<div class="card">
+<h3>Add / Update Student</h3>
+
+<input id="email" placeholder="Student Email (@skit.org.in)">
+<input id="studentName" placeholder="Student Name">
+<input id="usn" placeholder="USN">
+<input id="attendance" placeholder="Attendance (%)">
+<input id="marks" placeholder="Marks (%)">
+
+<button onclick="saveStudent()">Save Student</button>
+<p id="msg" style="color:red;"></p>
+</div>
+
+<div class="card">
+<h3>Student List</h3>
+<div id="list"></div>
+</div>
+
+</div>
+
+<script>
+let students = JSON.parse(localStorage.getItem("students")) || [];
+
+function saveStudent(){
+    let emailVal = email.value.trim();
+    let nameVal = studentName.value.trim();
+
+    if(!emailVal.endsWith("@skit.org.in")){
+        msg.innerText = "Invalid email";
+        return;
+    }
+
+    let index = students.findIndex(s => s.email === emailVal);
+
+    let student = {
+        email: emailVal,
+        name: nameVal,
+        usn: usn.value,
+        attendance: attendance.value,
+        marks: marks.value
+    };
+
+    if(index === -1){
+        students.push(student);
+    } else {
+        students[index] = student;
+    }
+
+    localStorage.setItem("students", JSON.stringify(students));
+    clearForm();
+    show();
+}
+
+function show(){
+    list.innerHTML = "";
+    students.forEach((s,i)=>{
+        list.innerHTML += `
+        <div class="student-row">
+            <span><b>${s.name}</b></span>
+            <span>${s.email}</span>
+            <button class="update" onclick="edit(${i})">Edit</button>
+            <button class="delete" onclick="del(${i})">Delete</button>
+        </div>`;
+    });
+}
+
+function edit(i){
+    let s = students[i];
+    email.value = s.email;
+    studentName.value = s.name;
+    usn.value = s.usn;
+    attendance.value = s.attendance;
+    marks.value = s.marks;
+}
+
+function del(i){
+    students.splice(i,1);
+    localStorage.setItem("students", JSON.stringify(students));
+    show();
+}
+
+function clearForm(){
+    email.value = "";
+    studentName.value = "";
+    usn.value = "";
+    attendance.value = "";
+    marks.value = "";
+    msg.innerText = "";
+}
+
+show();
+</script>
+
+</body>
+</html>

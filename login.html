@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2 id="title"></h2>
+</header>
+
+<div class="container">
+    <div class="card">
+        <input id="email" placeholder="Email ID (@skit.org.in)">
+        <input type="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <p id="msg" style="color:red;"></p>
+    </div>
+</div>
+
+<script>
+let role = localStorage.getItem("role");
+title.innerText = role.toUpperCase() + " LOGIN";
+
+function login(){
+    let email = document.getElementById("email").value;
+
+    if(!email.endsWith("@skit.org.in")){
+        msg.innerText = "Only @skit.org.in email allowed";
+        return;
+    }
+
+    localStorage.setItem("loggedInEmail", email);
+
+    if(role === "student") location.href = "student.html";
+    if(role === "proctor") location.href = "proctor.html";
+    if(role === "admin") location.href = "admin.html";
+}
+</script>
+
+</body>
+</html>

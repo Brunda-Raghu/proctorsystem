@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2 id="welcome"></h2>
+</header>
+
+<div class="container">
+    <div id="details" class="card"></div>
+</div>
+
+<script>
+let email = localStorage.getItem("loggedInEmail");
+let students = JSON.parse(localStorage.getItem("students")) || [];
+
+let student = students.find(s => s.email === email);
+
+if(student){
+    welcome.innerText = "Welcome, " + student.name;
+    details.innerHTML = `
+        <p><b>Email:</b> ${student.email}</p>
+        <p><b>USN:</b> ${student.usn}</p>
+        <p><b>Attendance:</b> ${student.attendance}%</p>
+        <p><b>Marks:</b> ${student.marks}%</p>
+    `;
+}else{
+    welcome.innerText = "Welcome";
+    details.innerHTML = "No record found. Contact Proctor.";
+}
+</script>
+
+</body>
+</html>
